@@ -1,0 +1,1 @@
+logo_bienestar = 235x44

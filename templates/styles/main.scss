@@ -1,0 +1,43 @@
+@use 'animations';
+@use 'variables';
+@use 'header';
+@use 'footer';
+@use 'contacto';
+
+@font-face {
+    font-family: 'garet book';
+    src: url('/resources/fonts/Garet-Book.woff2');
+}       
+
+
+* {
+    // border: 1px solid red;
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    //transition: all 0.5s ease-in-out;
+}
+
+body {
+    //margin-right: 12px;
+    font-family: 'garet book'; 
+    width: 100vw;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: white;
+    color: white;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    //border: 10px solid red;
+
+}
+

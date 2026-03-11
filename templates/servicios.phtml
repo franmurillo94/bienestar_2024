@@ -1,0 +1,49 @@
+<?php
+
+function convertString($input) {
+    // Divide el string en palabras
+    $words = explode('-', $input);
+    
+    foreach ($words as &$word) {
+        // Si la palabra tiene más de 3 letras, convierte la primera letra en mayúscula
+        if (strlen($word) > 3) {
+            $word = ucfirst($word);
+        }
+    }
+    
+    // Une las palabras con espacios
+    return implode(' ', $words);
+}
+
+$cssFile = 'servicios';
+$breadcrumb = [
+    'Inicio' => '/inicio',
+    'Servicios' => null,
+];
+
+if (!isset($servicio) || $servicio === null) {
+    require_once 'header.phtml';
+    include 'servicios/servicios.phtml';
+} else {
+    // Si hay un servicio específico, lo incluimos dinámicamente
+    $servicioVista = 'templates/servicios/' . $servicio . '.phtml';
+    if (file_exists($servicioVista)) {
+        
+        $breadcrumb = [
+            'Inicio' => '/inicio',
+            'Servicios' => '/servicios',
+            convertString($servicio) => null,
+        ];
+        
+        require_once 'header.phtml';
+        include $servicioVista;  // Incluye la vista específica del servicio
+    } else {
+        http_response_code(404);
+        require_once 'header.phtml';
+        include 'page404.phtml';
+    }
+}
+
+require_once 'contacto.phtml';
+require_once 'footer.phtml';
+?>

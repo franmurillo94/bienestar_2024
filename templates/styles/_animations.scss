@@ -1,0 +1,14 @@
+@keyframes pulsate {
+    0%, 100% {
+       transform: scale(1); /* Tamaño normal */
+    }
+    50% {
+       transform: scale(var(--scale)); /* Tamaño aumentado */
+    }
+ }
+
+ @mixin pulsate-animation($scale:1.2) {
+   animation: pulsate 1.2s infinite ease-in-out;
+   --scale:#{$scale};
+ }
+

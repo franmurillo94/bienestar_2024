@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Permitir acceso a archivos estáticos (CSS, JS, imágenes)
+    RewriteCond %{REQUEST_URI} \.(css|js|jpe?g|gif|png|svg|woff2)$ [NC]
+    RewriteRule ^ - [L]
+
+    # Aseguramos que no se pueda acceder a directorios específicos como /views, /resources, /templates
+    RewriteRule ^(resources|views|templates)($|/) - [R=403,L]
+
+    # Personalizar el error 403
+    ErrorDocument 403 /error/page403.phtml
+
+    # Redirigir todas las solicitudes que no correspondan a un archivo o directorio real a router.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ router.php [QSA,L]
+
+    RewriteCond %{REQUEST_URI} ^/$
+    RewriteRule ^$ router.php [QSA,L]
+</IfModule>

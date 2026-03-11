@@ -1,0 +1,82 @@
+@use 'animations' as anim;
+@use 'variables';
+ 
+ footer {
+   //height: 100px;
+   //border: 1px solid blue;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   background-color: black;
+   color: white;
+   padding-top: 40px;
+   
+   div {
+      display: flex;
+      flex-direction: column;
+      //border: 1px solid green;
+      width: 70%;
+      padding-bottom: 40px;
+   }
+   ul {
+      list-style: none;
+      li{
+         a {
+            &:hover{
+               color:variables.$estar-color;
+            }
+            &:active{
+               color:variables.$bien-color;
+            }
+         }
+      }
+   }
+   a{
+      text-decoration: none;
+   }
+   .e_link{
+      &:hover{
+         color:rgba(209, 57, 19, 0.8);
+      }
+      &:active{
+         color:rgba(209, 57, 19, 0.5);
+      }
+   }
+   .wpp_link{
+      &:hover{
+         color:rgba(37, 211, 102, 0.8);
+      }
+      &:active{
+         color:rgba(37, 211, 102, 0.5);
+      }
+
+   }
+ }
+ .wpp {
+   position: fixed;
+   bottom: 20px;
+   right: 20px;
+   a {
+      img {
+         width: 60px;
+         height: auto;
+         filter: none; /* Sin sombra por defecto */
+         transition: filter 0.3s ease;
+
+         &:hover {
+            //animation: pulsate 1.2s infinite ease-in-out;
+            //@include anim.wpp-animation;
+            @include anim.pulsate-animation;
+            filter: drop-shadow(0 0 20px rgba(37, 211, 102, 0.8)) 
+                    drop-shadow(0 0 40px rgba(37, 211, 102, 0.6));
+         }
+
+         &:active {
+            filter: drop-shadow(0 0 20px rgba(25, 140, 80, 0.8)) 
+            drop-shadow(0 0 40px rgba(25, 140, 80, 0.6));
+         }
+      }
+      
+      
+   }
+}

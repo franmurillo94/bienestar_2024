@@ -1,0 +1,98 @@
+
+
+banner letrero
+
+//////////////////////////////////////////////////// js 
+
+let objetivos = [
+    "Mejorar la calidad de vida de los empleados y su capacidad corporal laboral",
+    "Colaborar en el incremento de la productividad de los empleados en sus respectivas áreas de trabajo",
+    "Proveer al empleado las técnicas y herramientas necesarias para la prevención de lesiones y enfermedades laborales",
+    "Capacitar y actualizar al empleado en el área de acondicionamiento fisico",
+    "Contribuir en la disminución del ausentismo manteniendo un individuo sano",
+    "Concientizar en la importancia del auto-cuidado, cumpliendo con las expectativas personales y empresariales",
+    "Ayudar a disminuir los niveles de estrés de los colaboradores y disminuir el riesgo de violencia en el ámbito laboral"
+];
+
+let objetivos_index = 0;
+let texto_index = 0;
+let isDeleting = false;
+const objetivos_texto = document.getElementById("objetivos");
+
+function escribir_objetivo() {
+  const texto_actual = objetivos[objetivos_index];
+  if (isDeleting) {
+    texto_index--;
+  } else {
+    texto_index++;
+  }
+
+  objetivos_texto.innerText = texto_actual.slice(0, texto_index);
+
+  if (!isDeleting && texto_index === texto_actual.length) {
+    isDeleting = true;
+    setTimeout(escribir_objetivo, 1000);  // Pausa antes de borrar
+  } else if (isDeleting && texto_index === 0) {
+    isDeleting = false;
+    objetivos_index = (objetivos_index + 1) % objetivos.length;
+    setTimeout(escribir_objetivo, 500);  // Pausa antes de escribir el siguiente
+  } else {
+    setTimeout(escribir_objetivo, isDeleting ? 30 : 30);
+  }
+}
+
+escribir_objetivo();
+
+//////////////////////////////////////////////////// html
+
+    <div class="banner">
+    </div>
+    <div class="sub_banner">
+            <div>
+                <h3>Nuestros objetivos</h3>
+            </div>
+            <p id="objetivos"></p>
+    </div>
+
+
+
+
+
+
+//////////////////////////////////////////////////// scss
+
+        .banner {
+        background-color: grey;
+        height: 300px;
+    }
+    .sub_banner {
+        //background-color: variables.$bien_color;
+        background-image: linear-gradient(to bottom,black 25%,variables.$bien_color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        div {
+            //border: 1px solid red;
+            width: 100%;
+            background-color: black;
+            h3 {
+               text-align: center;
+            }
+        }
+        p{
+            font-size: 16px;
+            text-align: center;
+            //border: 1px solid red;
+            margin-right: 20px;
+            width: 90vw;
+            height: 50px;
+            margin-top: 12px;
+            margin-bottom: 16px;
+        }
+    }
+
+
+
+
+
+

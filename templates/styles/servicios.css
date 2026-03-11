@@ -1,0 +1,78 @@
+.servicios {
+  color: black;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.servicios div {
+  width: 80%;
+  margin-bottom: 40px;
+}
+.servicios div h1 {
+  margin-top: 40px;
+  font-size: 25px;
+}
+.servicios .nuestros_servicios {
+  width: 90%;
+  list-style: none;
+}
+.servicios .nuestros_servicios li {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.servicios .nuestros_servicios li div {
+  background-color: rgb(107, 125, 135);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 10px;
+}
+.servicios .nuestros_servicios li div h3 {
+  padding-left: 20px;
+  color: white;
+}
+.servicios .nuestros_servicios li div .servicios_arrow {
+  fill: white;
+  border-radius: 20px;
+  width: 20px;
+  height: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.servicios .nuestros_servicios li div .servicios_arrow.clicked_arrow {
+  transform: rotate(-180deg);
+}
+.servicios .nuestros_servicios li p {
+  max-height: 0;
+  overflow: hidden;
+  padding-left: 20px;
+  transition: max-height 0.4s ease, padding-bottom 0.4s ease;
+}
+.servicios .nuestros_servicios li p.clicked_p {
+  padding-bottom: 20px;
+  max-height: 200px;
+  margin-bottom: 5px;
+}
+.servicios .nuestros_servicios li:has(p + p) p::before {
+  content: url(../../resources/icons/arrow_png.png);
+  margin-right: 10px;
+}
+.servicios .descripcion_servicio {
+  width: 70%;
+  margin-bottom: 50px;
+}
+.servicios .servicios_incluidos_title {
+  width: 70%;
+  margin-bottom: 50px;
+}
+.servicios .servicios_incluidos_list {
+  list-style: none;
+  width: 60%;
+  margin-bottom: 50px;
+}
+.servicios .servicios_incluidos_list li {
+  padding-top: 15px;
+  padding-bottom: 15px;
+}/*# sourceMappingURL=servicios.css.map */

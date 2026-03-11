@@ -1,0 +1,503 @@
+@font-face {
+    font-family: 'Lemon Milk Light';
+    src: url('fonts/LEMONMILK-Light.otf');
+}
+@font-face {
+    font-family: 'Caviar Dreams';
+    src: url('fonts/CaviarDreams.ttf');
+}
+@font-face {
+    font-family: 'Default Sans';
+    src: url('fonts/DefaultSans-Regular.ttf');
+}
+
+*,*::after,*::before{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    flex-direction: column;
+    font-family: 'Default Sans';
+    font-size: 18px;
+    /* background: rgb(115,125,134); */
+    overflow-x: hidden;
+}
+
+/* -------------------------------------------------------------------------------------------------- */
+
+nav{
+    background-color:rgb(255,255,255);
+    color: rgb(115,125,134);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+    font-family: 'Lemon Milk Light';
+    position: sticky;
+    z-index: 6;
+    top: 0;
+
+}
+nav > img {
+    height: 60%;
+    width: 150px;
+    margin-left: 25px;
+    cursor: pointer;
+}
+nav > img:hover {
+    animation: moving-img 1s infinite;
+}
+@keyframes moving-img {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100%{
+        transform: scale(1);
+    }
+}
+nav > input {
+    display: none;
+}
+nav > label {
+    position: absolute;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+nav > label > div{
+    width: 30px;
+    height: 3px;
+    background: rgb(77,86,95);
+    border-radius: 5px;
+    transition: all 0.5s ease-in-out;
+}
+nav > input:checked ~ label > div{
+    background: transparent;
+}
+nav > label > div::before,nav > label > div::after{
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 3px;
+    background: rgb(77,86,95);
+    border-radius: 5px;
+    transition: all 0.4s ease-in-out;
+}
+nav > label > div::after{
+    transform: translateY(10px);
+}
+nav > input:checked ~ label > div::after{
+    transform: rotate(45deg);
+}
+nav > label > div::before{
+    transform: translateY(-10px);
+}
+nav > input:checked ~ label > div::before{
+    transform: rotate(-45deg);
+}
+nav > input:checked ~ ul {
+    max-height: 300px;
+    transition: max-height 0.4s ease-in-out;
+}
+nav ul {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(0,0,0,0.7);
+    position: absolute;
+    top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    z-index: 3;
+    /* transition: max-height 0.4s ease-in-out; */
+}
+nav ul li {
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    padding: 5px 0 5px 0;
+}
+nav ul li:hover {
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.1);
+}
+nav ul li:active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* -------------------------------------------------------------------------------------------------- */
+
+main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+
+main > div{
+    background-image: url(img/ornamento.png);
+    background-size: cover;
+    background-color: rgb(255,255,255);
+    width: 100%;
+    height: 100px;
+}
+
+/* -------------------------------------------------------------------------------------------------- */
+
+.hero{
+    /* border: 2px solid green; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.hero > div:first-child{
+    height: 18px;
+    width: 100%;
+    background-color: rgb(0,0,0);
+}
+.hero > .slider_container {
+    width: 100%;
+    /* border: 2px solid blue; */
+    overflow-x: hidden;
+}
+.hero > .slider_container > .slider {
+    /* border: 1px solid red; */
+    display: flex;
+    width: 400%;
+    height: 100%;
+    position:relative;
+    transition: all 0.5s ease-in-out;
+    left: 0;
+    min-width: fit-content;
+}
+.hero > .slider_container > .slider > .slide {
+    width: 100%;
+}
+.hero > .slider_container > .slider > .slide > img{
+    width: 100%;
+}
+    .hero > .slider_container > .slider > #medicina_laboral {
+        background-image: url(img/mlaboral.jpg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.hero > .slider_container > .slider > #medicina_familiar {
+    background-image: url(img/mfamiliar.jpg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.hero > .slider_container > .slider > #psicologia {
+    background-image: url(img/psicología.jpg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.hero > .slider_container > .slider > #nutricion {
+    background-image: url(img/nutrición.jpg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.hero > .slider_btns {
+    height: 30px;
+    width: 100%;
+    background-color: rgb(0,0,0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hero > .slider_btns > input {
+    display: none;
+}
+.hero > .slider_btns > label {
+    background-color: rgb(255,255,255);
+    margin: 5px;
+    width: 20px;
+    height: 10px;
+    transition: width 0.3s ease-in-out;
+}
+.hero > .slider_btns > input:checked + label {
+    width: 100px;
+    transition: width 0.3s ease-in-out;
+}
+#med_lab_btn:checked + label{
+    background-color: rgb(24,157,214);
+    transition: all 0.3s ease-in-out;
+}
+#med_fam_btn:checked + label{
+    background-color: rgb(236,50,55);
+    transition: all 0.3s ease-in-out;
+}
+#psico_btn:checked + label{
+    background-color: rgb(169,81,139);
+    transition: all 0.3s ease-in-out;
+}
+#nutri_btn:checked + label{
+    background-color: rgb(226,98,61);
+    transition: all 0.3s ease-in-out;
+}
+
+/* -------------------------------------------------------------------------------------------------- */
+
+#institucional {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(255,255,255);
+}
+#institucional > h2 {
+    font-size: 30px;
+    padding: 10px 0 5px 30px;
+}
+#institucional > p {
+    padding: 10px 0 5px 30px;
+}
+#institucional > h3 {
+    font-size: 20px;
+    padding: 5px 0 10px 30px;
+    
+}
+#institucional > div {
+    display: flex;
+    flex-direction: column;
+}
+#institucional > div > div{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: rgb(169,81,139);
+}
+#institucional > div > div:first-child{
+    background-color: rgb(236,50,55);
+}
+#institucional > div > div:last-child{
+    background-color: rgb(226,98,61);
+}
+#institucional > div > div > img {
+    width: 30%;
+    object-fit: cover;
+    margin-left: 20px;
+    border-radius: 50%;
+    /* border: 3px solid blue; */
+    margin-right: 20px;
+}
+#institucional > div > div > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px;
+    width: 100%;
+    /* border: 3px solid red; */
+}
+#institucional > div > div > div > div {
+    /* border: 1px solid yellow; */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+#institucional > div > div > div > div > h4 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+#institucional > div > div > div > div > p {
+    font-size: 18px;
+}
+#institucional > div > div > div > p {
+    font-size: 15px;
+    /* border: 1px solid yellowgreen; */
+}
+
+/* -------------------------------------------------------------------------------------------------- */
+
+#medicina_laboral {
+    background-color: rgb(255,255,255);
+    display: flex;
+    flex-direction: column;
+}
+#medicina_laboral > h2 {
+    font-size: 30px;
+    padding: 10px 0 5px 30px;
+}
+#medicina_laboral > p {
+    padding: 10px 0 5px 30px;
+}
+.med_lab_objetivos{
+    background-color: rgb(24,157,214);
+    margin: 15px;
+    padding: 30px;
+    border-radius: 50px;
+    height: fit-content;
+}
+.med_lab_objetivos > ul > li:first-child{
+    margin-top: 20px;
+}
+.med_lab_objetivos > ul > li {
+    display: flex;
+    margin-bottom: 20px;
+}
+.med_lab_objetivos > ul > li > img{
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+.med_lab_servicios{
+    margin: 15px;
+    border-radius: 10%;
+}
+.med_lab_servicios > ul {
+    display: flex;
+    flex-direction: column;
+}
+.med_lab_servicios > ul > li:first-child{
+    margin-top: 20px;
+}
+.med_lab_servicios > ul > li {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+.med_lab_servicios > ul > li > h4 {
+    background-color: rgb(24,157,214);
+    background: linear-gradient(to right, rgb(24,157,214),rgba(0,0,0,0)) ;
+    color: rgb(255,255,255);
+    padding: 7px 0 7px 14px;
+}
+.med_lab_servicios > ul > li > p {
+    margin-left: 22px;
+    margin-top: 15px;
+}
+.med_lab_servicios > ul > li > ul {
+    margin-left: 20px;
+    margin-top: 15px;
+}
+.med_lab_servicios > ul > li > ul > li{
+    display: flex;
+    margin-bottom: 7px;
+}
+.med_lab_servicios > ul > li > ul > li > img{
+    width: 15px;
+    height: 15px;
+    margin-right: 10px;
+}
+
+/* -------------------------------------------------------------------------------------------------- */
+
+footer{
+    background: rgba(77,86,95);
+    color: rgb(255,255,255);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+footer > ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width:60%;
+    height: 90px;
+    padding: 20px 0 20px 0; 
+}
+footer > ul > li {
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    margin: 0 15px 0 15px;
+}
+
+footer > ul > li:hover{
+    animation: moving 1s infinite;  
+}
+footer > p {
+    padding: 20px 0 20px 0;
+}
+.wpp{
+    position: fixed;
+    right: 25px;
+    bottom: 20px;
+}
+.wpp > a > svg {
+    width: 70px;
+}
+.wpp > a > svg:hover{
+    animation: moving 1s infinite;  
+}
+@keyframes moving {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100%{
+        transform: scale(1);
+    }
+}
+
+@media only screen and (min-width: 900px) {
+    nav > label {
+        display: none;
+    }   
+    nav > ul {
+        width: auto;
+        height: 100%;
+        overflow: inherit;
+        background: inherit;
+        position: static;
+        top: auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        margin-right: 0;
+        max-height: 100%;
+        transition: none;
+    }
+    nav > ul > li {
+        height: 100%;
+        padding: 0 15px 0 15px;
+        width: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 5px 0 5px;    
+    }
+    nav > ul > li:hover{
+    background: rgba(77,86,95,0.3);
+    border-radius: 10px;
+    height: 80%;
+    color: rgb(77,86,95);
+    transition: background 0.5s ease-in-out;
+    }
+    nav > ul > li:active{
+        background: rgba(77,86,95,0.9);
+        color: rgba(255,255,255,0.5);
+        transition: background 0.01s ease-in-out;
+    }
+    .hero > .slider_container > .slider > #medicina_familiar{
+        background-size: 100%;
+    }    
+    #medicina_laboral > div {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+    }
+
+  }

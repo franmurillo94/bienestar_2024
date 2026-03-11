@@ -1,0 +1,76 @@
+.contacto { 
+    //border: 1px solid blue;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    div {
+        display: flex;
+        justify-content: flex-start;
+        //border: 1px solid red;
+        width: 80%;
+
+        h2 {
+            margin-top: 40px;
+            color: black;
+            font-size: 25px;
+            //border: 1px solid red;
+        }
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: black;
+        width: 85%;
+        padding-left: 40px;
+        padding-right: 40px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+        position: relative;
+        //border: 1px solid red;
+
+        input {
+            width: 100%;
+            margin-bottom: 20px;
+            border: none;
+            border-bottom: 1px solid transparent; 
+            background-image: linear-gradient(to right, black, transparent);
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: 100% 1px;
+            padding: 10px 10px 10px 10px;
+            
+            &:focus {
+                outline: none;
+            }
+            &:hover {
+                background-color: rgba($color: #000000, $alpha: 0.2);
+                border-radius: 5px;
+            }
+        }
+        textarea {
+            border: 1px solid black;
+
+            &:focus {
+                outline: none;
+            }
+        }
+        label {
+            color: black;
+            //border: 1px solid red;
+        }
+
+        button {
+            margin-top: 30px;
+            width: 200px;
+            height: 40px;
+            color: black;
+            border-radius: 20px;
+            position: relative;
+            left: 50%;
+            transform: translate(-50%);
+        }
+    }
+}

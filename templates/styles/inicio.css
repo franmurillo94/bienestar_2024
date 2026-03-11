@@ -1,0 +1,85 @@
+.inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.inicio .banner {
+  margin-top: 5px;
+  height: 300px;
+  width: 100%;
+  background-image: url(/resources/img/asistencia_medica.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inicio .banner > div {
+  padding-top: 10px;
+  width: 80%;
+  padding-bottom: 10px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+.inicio .banner > div > div {
+  border-radius: 10px;
+  font-size: 22px;
+}
+.inicio .banner > div > div p:nth-child(odd) {
+  color: rgb(107, 125, 135);
+}
+.inicio .banner > div > div p:nth-child(2) {
+  padding-left: 100px;
+}
+.inicio .banner > div > div p:nth-child(3) {
+  padding-left: 50px;
+}
+.inicio .banner > div > div p {
+  color: rgb(78, 90, 98);
+}
+.inicio .banner > div button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #4CAF50;
+  width: 150px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.inicio .banner > div button:hover {
+  background-color: #45a049; /* Cambia el color de fondo al pasar el mouse */
+}
+.inicio .banner > div button:active {
+  background-color: rgba(56, 142, 60, 0.2392156863); /* Cambia el color al hacer clic */
+}
+.inicio .objetivos {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 80%;
+  color: black;
+}
+.inicio .objetivos h2 {
+  margin-top: 40px;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+.inicio .objetivos ul {
+  list-style: none;
+}
+.inicio .objetivos ul li {
+  padding-bottom: 20px;
+}
+.inicio .objetivos ul li::before {
+  content: url(/resources/icons/arrow_png.png);
+  margin-right: 10px;
+}/*# sourceMappingURL=inicio.css.map */
